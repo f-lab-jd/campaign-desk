@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://pro-api.coinmarketcap.com; img-src 'self' blob: data:; media-src blob: data:; frame-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>캠페인 대시보드</title><link rel="stylesheet" href="./app.css"><script src="./app.js" defer></script>
+</head>
+<body>
+<section id="gate" class="gate">
+  <div class="gate-inner"><p class="eyebrow">개인 열람</p><h1>캠페인 대시보드</h1>
+  <p>개인 열람 링크를 열거나 저장한 열람 키를 입력하세요.</p>
+  <form id="unlock"><label for="key">열람 키</label><div class="key-row"><input id="key" type="password" autocomplete="off" spellcheck="false" required><button class="primary">열기</button></div></form>
+  <p id="gate-error" role="status"></p></div>
+</section>
+<div id="workspace" hidden>
+<header class="mast"><div class="layout mast-inner"><button id="home" class="wordmark" type="button">캠페인 대시보드</button><span id="updated"></span></div></header>
+<main class="layout" id="board">
+  <div class="headline"><div><p class="eyebrow">JD 진행 현황</p><h1>크립토 캠페인</h1></div><button id="review" class="primary" type="button">제출 내용 모아보기</button></div>
+  <nav id="stats" class="stats" aria-label="진행 상태"></nav>
+  <section id="dates-section"><div class="section-head"><h2>발표 일정</h2><span id="date-note"></span></div><div id="dates"></div></section>
+  <section><div class="section-head list-heading"><h2>캠페인 목록</h2><label class="search"><span class="sr">캠페인 검색</span><input id="search" type="search" placeholder="행사·상품·작품 검색"></label></div>
+    <div class="tools"><div id="types" class="filter" aria-label="캠페인 유형"></div><span id="count" aria-live="polite"></span></div>
+    <div id="entries"></div>
+  </section>
+  <section><div class="section-head"><h2>결과물</h2><span>영상 · 소스 · 제출 자료</span></div><div id="artifacts" class="shelf"></div></section>
+</main>
+<main id="reader" class="reader" hidden><div class="reader-head"><button id="back" type="button">← 돌아가기</button><strong id="reader-title"></strong><button id="download" type="button" hidden>파일 저장</button></div><p id="read-error" role="status" hidden></p><div id="document"></div></main>
+</div>
+</body></html>
