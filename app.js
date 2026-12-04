@@ -1,7 +1,7 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const section=byId('board'), viewer=byId('reader'), doc=byId('document');
-const states={all:'전체',working:'진행 중',jd:'JD 확인',waiting:'일정 대기',submitted:'접수·예약 확인'};
+const states={all:'전체',working:'진행 중',jd:'JD 확인',waiting:'일정 대기',submitted:'접수·예약 확인',history:'완료 이력'};
 const types={all:'전체',build:'제작형',light:'참여형'};
 const dateKinds={confirmed:'공식 발표일',expected:'예상 발표일',unknown:'날짜 미공시',rolling:'수시 발표'};
 let key, data, state='all', type='all', url, current, frame, request=0;
@@ -15,7 +15,7 @@ async function start(s){const gateError=byId('gate-error');gateError.textContent
 function setState(x){state=x;draw()}
 function focusRow(number){state='all';type='all';byId('search').value='';draw();const e=byId('item-'+number);if(e){e.open=true;e.scrollIntoView({block:'start',behavior:'smooth'})}}
 function outputButton(o){return button(o.label,()=>showFile(o.asset),'text-link')}
-function draw(){const stat=byId('stats');stat.replaceChildren();for(const [code,title] of Object.entries(states)){const b=button('',()=>setState(code));b.setAttribute('aria-pressed',String(state===code));b.append(el('b',data.rows.filter(r=>code==='all'||r.state===code).length),el('span',title));stat.append(b)}
+function draw(){if(state!=='all'&&!(state in states))state='all';const stat=byId('stats');stat.replaceChildren();for(const [code,title] of Object.entries(states)){const b=button('',()=>setState(code));b.setAttribute('aria-pressed',String(state===code));b.append(el('b',data.rows.filter(r=>code==='all'||r.state===code).length),el('span',title));stat.append(b)}
  const filters=byId('types');filters.replaceChildren();for(const [code,title] of Object.entries(types)){const b=button(title,()=>{type=code;draw()});b.setAttribute('aria-pressed',String(type===code));filters.append(b)}
  const query=byId('search').value.trim().toLowerCase();const match=data.rows.filter(r=>(state==='all'||state===r.state)&&(type==='all'||type===r.kind)&&[r.number,r.name,r.reward,r.action,r.announcement.display].join(' ').toLowerCase().includes(query));byId('count').textContent=match.length+'건';
  const entries=byId('entries');entries.replaceChildren();for(const r of match)entries.append(rowView(r));if(!match.length)entries.append(el('p','해당하는 캠페인이 없습니다.','empty'));
@@ -23,7 +23,7 @@ function draw(){const stat=byId('stats');stat.replaceChildren();for(const [code,
  for(const r of known){const div=el('div',null,'ds');div.append(el('strong',r.announcement.display),button(r.name,()=>focusRow(r.number)),el('span',dateKinds[r.announcement.kind],'kind'));dates.append(div)}
  if(!known.length)dates.append(el('p','공식 발표일을 확인 중입니다.','muted'));
  const shelf=byId('artifacts');shelf.replaceChildren();for(const r of data.rows.filter(x=>x.outputs.length)){const block=el('div',null,'artifact');block.append(el('h3',r.name));for(const o of r.outputs)block.append(outputButton(o));shelf.append(block)}}
-function dateOrder(text){const a=text.match(/(\d{1,2})\s*[월/]\s*(\d{1,2})/);if(!a)return 9999;return (Number(a[1])+(Number(a[1])<6?12:0))*32+Number(a[2])}
+function dateOrder(text){const a=text.replace(/(?:19|20)\d{2}\//g,'').match(/(\d{1,2})\s*[월/]\s*(\d{1,2})/);if(!a)return 9999;return (Number(a[1])+(Number(a[1])<6?12:0))*32+Number(a[2])}
 function metadata(label,text){const e=el('span',null,'key-meta');e.append(el('b',label),document.createTextNode(text));return e}
 function rowView(r){const e=el('details',null,'entry');e.id='item-'+r.number;const summary=el('summary');summary.append(el('span',r.status,'state '+r.state),el('h3',r.name),metadata('마감·일정',r.deadline),metadata(dateKinds[r.announcement.kind]||'발표',r.announcement.display));e.append(summary);
  const details=el('div',null,'rowbody');for(const [label,txt] of [['상품·상금',r.reward],['다음 할 일',r.action],['발표 근거',r.announcement.basis]]){const p=el('p');p.append(el('strong',label),document.createTextNode(txt||'확인 중'));details.append(p)}
