@@ -1,35 +1,54 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://pro-api.coinmarketcap.com; img-src 'self' blob: data:; media-src blob: data:; frame-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>캠페인 대시보드</title><link rel="stylesheet" href="./app.css?v=3"><script src="./app.js?v=3" defer></script>
+  <meta name="theme-color" content="#F2F4F6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>캠페인 대시보드</title>
+  <link rel="stylesheet" href="./app.css?v=4">
+  <script src="./app.js?v=4" defer></script>
 </head>
 <body>
+<!--GATE-->
 <section id="gate" class="gate">
-  <div class="gate-inner"><h1>캠페인 대시보드</h1>
-  <p>개인 열람 링크를 열거나 저장한 열람 키를 입력하세요.</p>
-  <form id="unlock"><label for="key">열람 키</label><div class="key-row"><input id="key" type="password" autocomplete="off" spellcheck="false" required><button class="primary">열기</button></div></form>
-  <p id="gate-error" role="status"></p></div>
+  <div class="gate-card">
+    <div class="gate-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    <h1>캠페인 대시보드</h1>
+    <p>개인 열람 링크로 열거나 저장해 둔 열람 키를 넣어 주세요.</p>
+    <form id="unlock">
+      <label for="key">열람 키</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <button class="btn-primary">열기</button>
+    </form>
+    <p id="gate-error" role="status"></p>
+  </div>
 </section>
+<!--/GATE-->
 <div id="workspace" hidden>
-<header class="mast"><div class="layout mast-inner"><button id="home" class="wordmark" type="button">캠페인 대시보드</button><span id="updated"></span></div></header>
-<main class="layout" id="board">
-  <nav id="views" class="views" aria-label="캠페인 보기"></nav>
-  <div class="heading">
-    <h1 id="view-title"></h1>
-    <p id="view-summary"></p>
-  </div>
-  <div class="toolbar">
-    <label class="search"><span class="sr">캠페인 검색</span><input id="search" type="search" placeholder="캠페인, 작품, #번호 검색"></label>
-    <label><span class="sr">캠페인 유형</span><select id="types"><option value="all">모든 유형</option><option value="build">제작형</option><option value="light">참여형</option></select></label>
-    <label id="state-filter"><span class="sr">캠페인 상태</span><select id="status"><option value="all">모든 상태</option><option value="jd">내 할 일</option><option value="working">진행 중</option><option value="waiting">일정 대기</option><option value="submitted">접수 확인</option><option value="history">완료</option></select></label>
-    <span id="count" aria-live="polite"></span>
-  </div>
-  <div id="entries"></div>
-  <footer class="board-footer"><button id="review" class="text-link" type="button">전체 제출 전 문안·원본</button><button id="moajumun" class="text-link" type="button">모아주문 별도 검토</button></footer>
-</main>
-<main id="reader" class="reader" hidden><div class="reader-head"><button id="back" type="button">← 돌아가기</button><strong id="reader-title"></strong><button id="download" type="button" hidden>파일 저장</button></div><p id="read-error" role="status" hidden></p><div id="document"></div></main>
+  <header class="top"><div class="wrap">
+    <div class="brand"><i id="brand-ic"></i>캠페인 대시보드</div>
+    <span id="updated" class="updated num"></span>
+  </div></header>
+  <main class="wrap">
+    <div class="stack">
+      <section id="hero" class="card hero" aria-label="요약"></section>
+      <section id="timeline" class="card tl" aria-label="다가오는 발표"></section>
+    </div>
+    <div id="bar" class="bar">
+      <nav id="tabs" class="tabs" aria-label="캠페인 보기"></nav>
+      <div class="tools">
+        <label class="search"><span class="sr">캠페인 검색</span><span id="search-ic"></span><input id="q" type="search" placeholder="캠페인, 작품, #번호" autocomplete="off"></label>
+        <div id="kind" class="seg" role="group" aria-label="유형">
+          <button type="button" data-kind="all" aria-pressed="true">전체</button>
+          <button type="button" data-kind="build" aria-pressed="false">제작형</button>
+          <button type="button" data-kind="light" aria-pressed="false">라이트</button>
+        </div>
+      </div>
+    </div>
+    <div id="list" class="list" aria-live="polite"></div>
+    <p class="foot">시간은 모두 한국시간이에요</p>
+  </main>
 </div>
-</body></html>
+</body>
+</html>
